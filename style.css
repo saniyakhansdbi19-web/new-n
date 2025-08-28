@@ -1,0 +1,39 @@
+:root{
+  --bg1:#ffe1ec; --bg2:#e6d4ff; --accent:#ff4d88; --accent2:#7c4dff; --text:#3a2a3a;
+}
+*{box-sizing:border-box} html,body{height:100%}
+body{
+  margin:0; color:var(--text);
+  font-family:Poppins,system-ui,Segoe UI,Roboto,Arial,sans-serif;
+  background:linear-gradient(135deg,var(--bg1),var(--bg2));
+  display:grid; place-items:center; overflow:hidden;
+}
+
+#confetti-canvas,#fireworks-canvas{
+  position:fixed; inset:0; width:100%; height:100%; pointer-events:none;
+}
+#fireworks-canvas{mix-blend-mode:screen}
+
+.card{
+  background:#fff; width:min(92vw,580px);
+  padding:32px 28px; border-radius:24px;
+  box-shadow:0 10px 30px rgba(0,0,0,.12); text-align:center;
+  position:relative;
+}
+
+.title{font-family:Pacifico,cursive; color:var(--accent);
+  font-size:clamp(28px,5vw,44px); margin:6px 0 8px}
+.subtitle{margin:0 0 22px; opacity:.9}
+
+.buttons{display:flex; gap:16px; justify-content:center; align-items:center; position:relative; height:52px; margin:10px 0 6px}
+
+.btn{min-width:120px; height:48px; padding:0 18px; border:none; border-radius:999px; cursor:pointer; font-weight:700; letter-spacing:.3px; transition:transform .12s, box-shadow .12s, filter .2s}
+.btn:active{transform:scale(.97)}
+.btn.yes{background:var(--accent); color:#fff; box-shadow:0 6px 18px rgba(255,77,136,.35)}
+.btn.no{background:#f3f0ff; color:var(--accent2); position:absolute; right:0; box-shadow:0 6px 18px rgba(124,77,255,.18)}
+
+.hidden{display:none}
+#message{margin-top:18px; font-size:18px; font-weight:600; color:#2a1d2a; animation:pop .35s ease}
+@keyframes pop{from{transform:scale(.9); opacity:0} to{transform:scale(1); opacity:1}}
+
+.credit{position:fixed; bottom:16px; left:50%; transform:translateX(-50%); font-size:12px; opacity:.7}
